@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 from django.contrib.auth.models import Group, User
+from django.http import HttpRequest
 from django.test import RequestFactory, TestCase
 
 from django_scim2_server.adapters import DefaultGroupAdapter, DefaultUserAdapter
@@ -18,7 +19,7 @@ class DefaultUserAdapterTest(TestCase):
         self.adapter = DefaultUserAdapter()
         self.factory = RequestFactory()
 
-    def _make_request(self) -> object:
+    def _make_request(self) -> HttpRequest:
         request = self.factory.get("/scim/v2/Users")
         request.resolver_match = None
         return request
@@ -104,7 +105,7 @@ class DefaultGroupAdapterTest(TestCase):
         self.adapter = DefaultGroupAdapter()
         self.factory = RequestFactory()
 
-    def _make_request(self) -> object:
+    def _make_request(self) -> HttpRequest:
         request = self.factory.get("/scim/v2/Groups")
         request.resolver_match = None
         return request
