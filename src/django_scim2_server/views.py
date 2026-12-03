@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Any, cast
+from typing import Any
 
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.utils.decorators import method_decorator
@@ -84,7 +84,7 @@ class SCIMView(View):
             return scim_error_response(exc)
         except json.JSONDecodeError:
             return scim_error_response(BadRequestError("Invalid JSON in request body"))
-        return cast(HttpResponse, response)
+        return response
 
     def scim_response(
         self,
