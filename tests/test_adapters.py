@@ -140,7 +140,7 @@ class DefaultGroupAdapterTest(TestCase):
         scim_group = SCIMGroup.objects.create(group=group, display_name="Team")
         user = User.objects.create_user(username="member")
         scim_user = SCIMUser.objects.create(user=user, scim_username="member")
-        group.user_set.add(user)
+        user.groups.add(group)
 
         request = self._make_request()
         result = self.adapter.to_scim(scim_group, request)
