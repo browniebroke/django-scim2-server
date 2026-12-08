@@ -8,7 +8,7 @@ from django.http import HttpRequest
 def is_superuser(request: HttpRequest) -> bool:
     """Allow access only to authenticated superusers (default)."""
     user = request.user
-    return bool(user and user.is_authenticated and user.is_superuser)
+    return bool(user and user.is_authenticated and getattr(user, "is_superuser", False))
 
 
 def is_authenticated(request: HttpRequest) -> bool:

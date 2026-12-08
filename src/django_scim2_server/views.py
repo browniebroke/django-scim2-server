@@ -6,7 +6,7 @@ import json
 import logging
 from typing import Any
 
-from django.http import HttpRequest, HttpResponse, JsonResponse
+from django.http import HttpRequest, HttpResponse, HttpResponseBase, JsonResponse
 from django.utils.decorators import method_decorator
 from django.utils.module_loading import import_string
 from django.views import View
@@ -72,7 +72,9 @@ def _parse_pagination(request: HttpRequest) -> tuple[int, int]:
 class SCIMView(View):
     """Base view for SCIM endpoints."""
 
-    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+    def dispatch(
+        self, request: HttpRequest, *args: Any, **kwargs: Any
+    ) -> HttpResponseBase:
         """Dispatch with SCIM error handling and content type."""
         auth_check = import_string(app_settings.SCIM2_SERVER_AUTH_CHECK)
         if not auth_check(request):

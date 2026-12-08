@@ -43,7 +43,7 @@ urls.repository = "https://github.com/browniebroke/django-scim2-server"
 [dependency-groups]
 dev = [
   "coverage",
-  "django-types>=0.24.0",
+  "django-stubs>=6.1.3",
   "pytest==9.*",
   "pytest-django==4.*",
   "sybil[pytest]",
